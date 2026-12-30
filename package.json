@@ -1,0 +1,17 @@
+{
+  "name": "qa-utils-broken",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "demo": "tsx src/demo.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2",
+    "vitest": "^3.2.7"
+  }
+}
