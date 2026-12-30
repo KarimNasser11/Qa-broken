@@ -39,8 +39,14 @@ Line numbers refer to the baseline commit on `main`, before the fixes.
 
 ## Debugger use
 
-These values were read with breakpoints through the Node.js inspector, on copies of the two baseline files.
-**TO DO:** repeat Defect 1 in VS Code (breakpoint on `src/coupon.ts` line 8, `npm run demo` in a JavaScript Debug Terminal) and name the panel used here. The assignment asks for the VS Code debugger, and that run has not been done yet.
+**Defect 1, VS Code debugger:** breakpoint on `src/coupon.ts` line 8, then `npm run demo` in a JavaScript Debug Terminal, on `main`. Execution paused on the breakpoint before the crash.
+
+- **Variables** panel, **Local: applyCoupon**: `code` was `'save10'`, `coupon` was `undefined` and `total` was `1000`.
+- **Call Stack** panel: `applyCoupon` at `src/coupon.ts` 8:34, called from `src/demo.ts` 7:41.
+
+This shows the lookup on line 7 had already failed before line 8 read `.percent`.
+
+The `COUPONS` expressions in Defect 1 and the values in Defect 3 were read separately, with breakpoints through the Node.js inspector on copies of the two baseline files.
 
 ## Why the starter tests were green
 
